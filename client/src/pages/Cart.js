@@ -14,15 +14,19 @@ const Cart = () => {
   // Mock cart data - in a real app, this would come from a cart context or local storage
   const [cartItems, setCartItems] = useState([]);
 
-  const { data: customers } = useQuery(
+  const { data: customersData } = useQuery(
     'customers-for-cart',
-    () => api.get('/customers?limit=100').then(res => res.data.customers)
+    () => api.get('/customers?limit=100').then(res => res.data)
   );
+  
+  const customers = customersData?.customers || [];
 
-  const { data: products } = useQuery(
+  const { data: productsData } = useQuery(
     'products-for-cart',
-    () => api.get('/products?limit=1000').then(res => res.data.products)
+    () => api.get('/products?limit=1000').then(res => res.data)
   );
+  
+  const products = productsData?.products || [];
 
   const createOrderMutation = useMutation(
     (orderData) => api.post('/orders', orderData),

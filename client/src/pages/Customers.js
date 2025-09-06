@@ -121,7 +121,7 @@ const Customers = () => {
         </div>
       </div>
 
-      {/* Debug Info */}
+      {/* Error Display */}
       {error && (
         <div className="bg-red-50 border border-red-200 rounded-md p-4">
           <div className="flex">
@@ -134,18 +134,6 @@ const Customers = () => {
           </div>
         </div>
       )}
-
-      {/* Debug Info */}
-      <div className="bg-blue-50 border border-blue-200 rounded-md p-4">
-        <div className="text-sm text-blue-700">
-          <p><strong>Debug Info:</strong></p>
-          <p>Loading: {isLoading ? 'Yes' : 'No'}</p>
-          <p>Error: {error ? error.message : 'None'}</p>
-          <p>Customers Data: {customersData ? 'Present' : 'Missing'}</p>
-          <p>Customers Count: {customersData?.customers?.length || 0}</p>
-          <p>Total: {customersData?.total || 0}</p>
-        </div>
-      </div>
 
       {/* Customers Table */}
       <div className="card">

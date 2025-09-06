@@ -1,7 +1,11 @@
-import React from 'react';
-import { Printer, Download } from 'lucide-react';
+import React, { useState } from 'react';
+import { Printer, Download, Save } from 'lucide-react';
+import { api } from '../utils/api';
+import toast from 'react-hot-toast';
 
 const InvoiceGenerator = ({ order, onPrint, onDownload }) => {
+  const [isSaving, setIsSaving] = useState(false);
+  
   if (!order) return null;
 
   const formatDate = (date) => {
@@ -17,6 +21,31 @@ const InvoiceGenerator = ({ order, onPrint, onDownload }) => {
       style: 'currency',
       currency: 'INR'
     }).format(amount);
+  };
+
+  const handleSaveReceipt = async () => {
+    setIsSaving(true);
+    try {
+      const invoiceElement = document.getElementById('invoice-content');
+      if (!invoiceElement) {
+        toast.error('Invoice content not found');
+        return;
+      }
+
+      const htmlContent = invoiceElement.innerHTML;
+      
+      const response = await api.post('/receipts/save', {
+        orderData: order,
+        htmlContent: htmlContent
+      });
+
+      toast.success(`Receipt saved successfully! File: ${response.data.filename}`);
+    } catch (error) {
+      console.error('Save receipt error:', error);
+      toast.error('Failed to save receipt');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -183,6 +212,14 @@ const InvoiceGenerator = ({ order, onPrint, onDownload }) => {
         >
           <Printer className="h-4 w-4 mr-2" />
           Print Invoice
+        </button>
+        <button
+          onClick={handleSaveReceipt}
+          disabled={isSaving}
+          className="btn btn-secondary flex items-center"
+        >
+          <Save className="h-4 w-4 mr-2" />
+          {isSaving ? 'Saving...' : 'Save Receipt'}
         </button>
         <button
           onClick={onDownload}

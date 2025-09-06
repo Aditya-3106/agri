@@ -14,6 +14,7 @@ import ProductForm from './pages/ProductForm';
 import Orders from './pages/Orders';
 import OrderDetail from './pages/OrderDetail';
 import Cart from './pages/Cart';
+import Receipts from './pages/Receipts';
 import Profile from './pages/Profile';
 import LoadingSpinner from './components/LoadingSpinner';
 import ErrorBoundary from './components/ErrorBoundary';
@@ -78,6 +79,7 @@ function AppRoutes() {
         <Route path="orders" element={<Orders />} />
         <Route path="orders/:id" element={<OrderDetail />} />
         <Route path="cart" element={<Cart />} />
+        <Route path="receipts" element={<Receipts />} />
         <Route path="profile" element={<Profile />} />
       </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />

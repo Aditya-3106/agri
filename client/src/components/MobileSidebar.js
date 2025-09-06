@@ -7,6 +7,7 @@ import {
   Package,
   ShoppingCart,
   FileText,
+  Receipt,
   Settings,
   BarChart3,
 } from 'lucide-react';
@@ -17,6 +18,7 @@ const navigation = [
   { name: 'Products', href: '/products', icon: Package },
   { name: 'Orders', href: '/orders', icon: FileText },
   { name: 'Cart', href: '/cart', icon: ShoppingCart },
+  { name: 'Receipts', href: '/receipts', icon: Receipt },
   { name: 'Profile', href: '/profile', icon: Settings },
 ];
 
